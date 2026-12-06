@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Montserrat", system-ui, -apple-system, sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-yellow: #edcd1f;
+  --color-brand-yellow-hover: #d9ba14;
+  --color-brand-navy: #1e2d3b;
+  --color-brand-navy-deep: #15212c;
+  --color-brand-navy-soft: #2a3e50;
+  --color-surface-light: #f7f7f7;
+  --color-border-hairline: #e4e7eb;
+  --color-ink-body: #3b4956;
+  --color-ink-muted: #61707e;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-ink-body);
+    background-color: #ffffff;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.section-bar {
+  display: block;
+  width: 72px;
+  height: 6px;
+  background-color: #edcd1f;
+}
+
+.btn-navy {
+  background-color: #1e2d3b;
+  color: #ffffff;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-navy:hover {
+  background-color: #edcd1f;
+  color: #1e2d3b;
+  transform: translateY(-1px);
+}
+
+.btn-navy:active {
+  transform: translateY(0);
+}
+
+.btn-yellow {
+  background-color: #edcd1f;
+  color: #1e2d3b;
+  transition: background-color 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-yellow:hover {
+  background-color: #d9ba14;
+  transform: translateY(-1px);
+}
+
+.btn-yellow:active {
+  transform: translateY(0);
+}
+
+@keyframes subtleBounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+.hero-chevron-float {
+  animation: subtleBounce 2.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .hero-chevron-float {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
